@@ -36,7 +36,7 @@ h3{font:600 clamp(1.25rem,3vw,1.5rem)/1.2 var(--pix);letter-spacing:.01em;text-w
 p{max-width:58ch;text-wrap:pretty}
 p+p{margin-top:.9rem}
 .lede{color:#a0a0a0;font-size:.95em;margin-bottom:1.8rem}
-header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:1rem max(5vw,1.2rem);background:linear-gradient(rgba(0,0,0,.92),rgba(0,0,0,0))}
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:1rem max(5vw,1.2rem);background:rgba(0,0,0,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
 header .logo{font:700 1.5rem/1 var(--pix);text-decoration:none}
 nav.top{position:relative;display:flex;gap:1.6rem;font:500 1.1rem/1 var(--pix);padding-bottom:8px}
 nav.top a{text-decoration:none;color:var(--mute);transition:color .2s}
@@ -207,12 +207,12 @@ footer b{display:inline-block;animation:breathe 4s ease-in-out infinite}
 
 <header>
   <a class="logo" href="#top">nev1er</a>
-  <nav class="top" id="nav" aria-label="Primary"><a href="#work">Work</a><a href="#servers">Servers</a><a href="#esports">Esports</a><a href="#contact">Contact</a><span class="ind" id="ind"></span></nav>
+  <nav class="top" id="nav" aria-label="Primary"><a href="#work">Work</a><a href="#servers">Servers</a><a href="#esports">Esports</a><a href="#contact">Contact</a><span class="ind" id="ind" aria-hidden="true"></span></nav>
 </header>
 
 <main id="top">
   <section class="hero">
-    <h1 class="title" aria-label="nev1er"><span style="--i:0">n</span><span style="--i:1">e</span><span style="--i:2">v</span><span style="--i:3">1</span><span style="--i:4">e</span><span style="--i:5">r</span></h1>
+    <h1 class="title" aria-label="nev1er"><span style="--i:0" aria-hidden="true">n</span><span style="--i:1" aria-hidden="true">e</span><span style="--i:2" aria-hidden="true">v</span><span style="--i:3" aria-hidden="true">1</span><span style="--i:4" aria-hidden="true">e</span><span style="--i:5" aria-hidden="true">r</span></h1>
     <p class="tag">Websites for small businesses. Discord servers that stay active.</p>
     <div class="acts"><a class="btn pri" href="#contact">Get a website</a><a class="lnk" href="#work">See my work</a></div>
     <p class="hint">Based in India (IST). <span data-need="avail" data-fill="avail"></span></p>
@@ -221,7 +221,7 @@ footer b{display:inline-block;animation:breathe 4s ease-in-out infinite}
   <section id="about" style="padding-top:2rem">
     <h2 class="rv">About</h2>
     <div class="rv" style="--d:.1s">
-      <p><span data-need="name"><span data-fill="name"></span> here. </span>I build websites for small businesses, and Discord servers people actually want to stay in.</p>
+      <p><span id="hi"></span>I build websites for small businesses, and Discord servers people actually want to stay in.</p>
       <p>I played Call of Duty: Mobile as the objective supporter, the one who sets things up so the team can score. I build the same way: get the structure right so everyone else can do their part. When I'm not building, I'm reading. Last finished: <em>All Tomorrows</em> by C. M. Kosemen, which still shapes how I think about design: everything adapts to what it has to survive.</p>
     </div>
   </section>
@@ -250,13 +250,13 @@ footer b{display:inline-block;animation:breathe 4s ease-in-out infinite}
       <div>
         <h3>Your page</h3>
         <div class="mock" data-m="mobile">
-          <div class="bar"><i></i><i></i><i></i><span>yourbusiness.com</span></div>
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>yourbusiness.com</span></div>
           <div class="page">
             <div class="hd">Your brand</div>
             <div class="hero2">What you do, in one line.</div>
-            <div class="ch blk" data-g="gallery" style="--k:0">Before and after gallery</div>
-            <div class="ch blk" data-g="form" style="--k:1">Quote form</div>
-            <div class="ch blk" data-g="chat" style="--k:2">Chat button</div>
+            <div class="ch blk" data-g="gallery" style="--k:0" aria-hidden="true">Before and after gallery</div>
+            <div class="ch blk" data-g="form" style="--k:1" aria-hidden="true">Quote form</div>
+            <div class="ch blk" data-g="chat" style="--k:2" aria-hidden="true">Chat button</div>
           </div>
         </div>
       </div>
@@ -279,8 +279,7 @@ footer b{display:inline-block;animation:breathe 4s ease-in-out infinite}
       <li><b>I build it, you review it.</b> You see it on a real link and ask for changes.</li>
       <li><b>It goes live.</b> On your own domain, working on phones first.</li>
     </ol>
-    <p class="rv" data-need="price" style="margin-top:1.4rem"><b style="font-family:var(--pix)">Pricing:</b> <span data-fill="price"></span></p>
-    <p class="rv" data-need="turnaround"><b style="font-family:var(--pix)">Turnaround:</b> <span data-fill="turnaround"></span></p>
+    <div id="terms"></div>
   </section>
 
   <section id="servers">
@@ -372,7 +371,7 @@ footer b{display:inline-block;animation:breathe 4s ease-in-out infinite}
 <footer><b>nev1er</b> · never stop moving.<br>© 2026 nev1er</footer>
 
 <script>
-/* ===== CONFIG: fill in. Anything left empty hides its section/link, so nothing broken ships. ===== */
+/* ===== CONFIG: fill in. Anything left empty is removed from the page entirely, so nothing broken ships. ===== */
 const CFG={
   formspree:'',   // e.g. 'https://formspree.io/f/abcdwxyz' (free form at formspree.io)
   whatsapp:'',    // digits only with country code, e.g. '919876543210'
@@ -384,10 +383,20 @@ const CFG={
   quote:'',       // a real client quote
   quoteBy:''      // e.g. 'Owner, Satya Deva House Cleaning'
 };
-document.querySelectorAll('[data-need]').forEach(e=>{if(!CFG[e.dataset.need])e.hidden=true});
+/* unused placeholders are deleted from the DOM, not just hidden */
+document.querySelectorAll('[data-need]').forEach(e=>{if(!CFG[e.dataset.need])e.remove()});
 document.querySelectorAll('[data-fill]').forEach(e=>{if(CFG[e.dataset.fill])e.textContent=CFG[e.dataset.fill]});
-if(CFG.whatsapp)document.getElementById('wa').href='https://wa.me/'+CFG.whatsapp.replace(/\D/g,'');
-document.getElementById('cf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,s=document.getElementById('fs'),b=document.getElementById('send');
+if(CFG.name)document.getElementById('hi').textContent=CFG.name+' here. ';
+else document.getElementById('hi').remove();
+(()=>{const t=document.getElementById('terms');
+  [['Pricing',CFG.price],['Turnaround',CFG.turnaround]].forEach(([l,v],i)=>{if(!v)return;
+    const p=document.createElement('p');p.className='rv';if(!i)p.style.marginTop='1.4rem';
+    const b=document.createElement('b');b.style.fontFamily='var(--pix)';b.textContent=l+': ';
+    p.append(b,v);t.appendChild(p)});
+  if(!t.children.length)t.remove()})();
+const wa=document.getElementById('wa');if(wa&&CFG.whatsapp)wa.href='https://wa.me/'+CFG.whatsapp.replace(/\D/g,'');
+const cf=document.getElementById('cf');
+if(cf)cf.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,s=document.getElementById('fs'),b=document.getElementById('send');
   if(!f.checkValidity()){s.textContent='Fill in your name, a valid email and the details.';return}
   b.disabled=true;s.textContent='Sending...';
   try{const r=await fetch(CFG.formspree,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(r.ok){f.reset();s.textContent='Sent. I will reply with a plan.'}else throw 0}
@@ -455,7 +464,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('.mixer').forEach(m=>{
   const sws=[...m.querySelectorAll('.sw')];let user=false;
   const set=(b,on)=>{b.setAttribute('aria-checked',on);const g=b.dataset.g;
-    m.querySelectorAll('.ch[data-g="'+g+'"]').forEach(e=>e.classList.toggle('on',on));
+    m.querySelectorAll('.ch[data-g="'+g+'"]').forEach(e=>{e.classList.toggle('on',on);e.setAttribute('aria-hidden',on?'false':'true')});
     m.querySelectorAll('[data-m="'+g+'"]').forEach(e=>e.classList.toggle('on',on))};
   sws.forEach(b=>b.addEventListener('click',()=>{user=true;set(b,b.getAttribute('aria-checked')!=='true')}));
   if(reduce)return;
